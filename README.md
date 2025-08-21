@@ -1,57 +1,40 @@
-# FSM Sequence Detector (1011 Detector)
+FSM Sequence Detector (Verilog)
 
-## 📌 Overview
-This project implements a **Finite State Machine (FSM)** in Verilog to detect the sequence `1011` in a serial input stream.  
-When the sequence is detected, the `detected` output is asserted (`1`).  
+Project Overview
+This project implements a Finite State Machine (FSM) in Verilog HDL to detect a specific input sequence.
+The design is simulated using Icarus Verilog and waveforms are visualized with GTKWave.
+FSMs are widely used in digital design, communication protocols, and embedded systems — making this project a solid showcase of Verilog fundamentals.
 
-This project is simulated using **Icarus Verilog** and waveform analysis is done with **GTKWave**.
+⚙Features
+Implements a Moore FSM for sequence detection
+Written in Verilog HDL (fsm.v)
+Includes a Testbench (fsm_tb.v)
+Simulation using Icarus Verilog (iverilog + vvp)
+Waveform analysis using GTKWave
 
----
+Theory
+What is an FSM?
+A Finite State Machine is a digital circuit that transitions between states based on inputs and clock cycles.
+Moore FSM: Output depends only on the current state
+Mealy FSM: Output depends on the current state and inputs
+Why is this important?
+FSMs form the basis of protocols (UART, Ethernet, I2C, SPI)
+Used in traffic lights, vending machines, sequence detectors, CPUs
+Every hardware engineer must be comfortable coding and explaining FSMs
 
-## 🏗️ FSM Design
-- **FSM Type:** Moore Machine
-- **States:**
-  - `S0` → Initial state (no sequence detected yet)
-  - `S1` → Detected `1`
-  - `S2` → Detected `10`
-  - `S3` → Detected `101`
-  - `S4` → Detected `1011` → Output = 1
-- After detection, FSM resets appropriately to detect overlapping sequences.
-
-### State Diagram
-![FSM Diagram](docs/FSM_Diagram.png)
-
----
-
-## 📂 Files
-- `src/fsm.v` → FSM design  
-- `src/fsm_tb.v` → Testbench  
-- `sim/fsm.vcd` → Waveform dump (generated during simulation)  
-- `docs/waveform.png` → Example GTKWave simulation result  
-
----
-
-## ⚙️ Simulation Steps
-
-### 1️⃣ Compile
-```bash
-iverilog -o fsm_tb src/fsm.v src/fsm_tb.v
-
-2️⃣ Run Simulation
+How to Run
+1Compile FSM and Testbench
+iverilog -o fsm_tb fsm.v fsm_tb.v
+2Run Simulation
 vvp fsm_tb
+3️⃣ View Waveforms in GTKWave
+gtkwave fsm.vcd
 
-3️⃣ View Waveform
-gtkwave sim/fsm.vcd
+Sample Output Explanation
+The FSM transitions through states when the correct input sequence is applied
+Output goes HIGH (1) when sequence is detected
 
-🖥️ Example Waveform
-Detected sequence 1011 makes detected=1:
-
-📖 Learnings
-Understood Moore FSM design in Verilog
-Learned simulation flow with Icarus Verilog + GTKWave
-Gained insights into how sequential circuits detect patterns
-
-🚀 Future Work
-Extend FSM to detect multiple patterns
-Implement using Mealy FSM
-Deploy same FSM design in SystemVerilog UVM Testbench
+Key Learning Outcomes
+Writing FSMs in Verilog
+Designing Testbenches for simulation
+Using Icarus Verilog & GTKWave
