@@ -3,7 +3,7 @@ FSM Sequence Detector (Verilog)
 Project Overview
 This project implements a Finite State Machine (FSM) in Verilog HDL to detect a specific input sequence.
 The design is simulated using Icarus Verilog and waveforms are visualized with GTKWave.
-FSMs are widely used in digital design, communication protocols, and embedded systems — making this project a solid showcase of Verilog fundamentals.
+FSMs are widely used in digital design, communication protocols, and embedded systems - making this project a solid showcase of Verilog fundamentals.
 
 ⚙Features
 Implements a Moore FSM for sequence detection
@@ -27,7 +27,7 @@ How to Run
 iverilog -o fsm_tb fsm.v fsm_tb.v
 2Run Simulation
 vvp fsm_tb
-3️⃣ View Waveforms in GTKWave
+3️View Waveforms in GTKWave
 gtkwave fsm.vcd
 
 Sample Output Explanation
